@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Flores con abejas y caminitos</title>
+  <style>
+    :root {
+      --tamaño-sobre: 90px;  /* 📩 cambia aquí el tamaño del sobre */
+      --tamaño-carta: 400px;  /* ✉️ cambia aquí el tamaño de la carta abierta */
+    }
+
+    body {
+      margin: 0;
+      height: 100vh;
+      background-color: #FFF9C4;
+      display: flex;
+      justify-content: center;
+      align-items: flex-end;
+      overflow: hidden;
+      position: relative;
+    }
+
+    img {
+      width: 210px;
+      margin-bottom: 40px;
+      opacity: 0;
+      transform: translateY(100px);
+      animation: subir 4s ease-out forwards;
+      position: relative;
+      z-index: 2;
+    }
+
+    @keyframes subir {
+      0% { opacity: 0; transform: translateY(100px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+
+    svg {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+    }
+
+    .camino {
+      fill: none;
+      stroke: #FFD700;
+      stroke-width: 4;
+      stroke-dasharray: 10 10;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      opacity: 0;
+      transform: translateY(80px);
+      animation: subirCamino 3s ease-out forwards;
+    }
+
+    @keyframes subirCamino {
+      0% { opacity: 0; transform: translateY(80px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+
+    .abeja { font-size: 2rem; }
+
+    .mariposa {
+      position: absolute;
+      width: 50px;
+      opacity: 0;
+      animation: aparecer 2s ease-out forwards;
+      animation-delay: 3s;
+      z-index: 3;
+    }
+
+    @keyframes aparecer {
+      from { opacity: 0; transform: scale(0.5); }
+      to   { opacity: 1; transform: scale(1); }
+    }
+
+    #letras {
+      position: absolute;
+      top: 20px;
+      left: 50%;
+      transform: translateX(-50%) scale(0.8);
+      opacity: 0;
+      width: 250px;
+      animation: desvanecer 3s ease-out forwards;
+      z-index: 4;
+    }
+
+    @keyframes desvanecer {
+      0% { opacity: 0; transform: translateX(-50%) scale(0.8); }
+      100% { opacity: 1; transform: translateX(-50%) scale(1); }
+    }
+
+    #snoopy {
+      position: absolute;
+      top: 25%;
+      left: 35%;
+      transform: translate(-50%, -50%);
+      width: 120px;
+      z-index: 4;
+      opacity: 0;
+      animation: aparecer 2s ease-out forwards;
+      animation-delay: 2s;
+    }
+
+    /* Roblox */
+    #roblox {
+      position: absolute;
+      top: 50%;
+      left: 32%;
+      transform: translate(-50%, -50%);
+      width: 170px;
+      z-index: 4;
+      opacity: 0;
+      animation: aparecer 1s ease-out forwards;
+      animation-delay: 1.2s;
+    }
+
+    /* Cuadro del código */
+    #codigo-container {
+      position: absolute;
+      top: 56%;
+      left: 28%;
+      transform: translateX(-50%);
+      background: white;
+      border: 2px solid #333;
+      padding: 4px 8px;
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      z-index: 5;
+      font-family: monospace;
+      font-size: 12px;
+      width: auto;
+      opacity: 0;
+      animation: aparecer 1s ease-out forwards;
+      animation-delay: 1.2s;
+    }
+
+    #codigo-texto { white-space: nowrap; }
+
+    #copiar-btn {
+      padding: 2px 5px;
+      font-size: 11px;
+      cursor: pointer;
+      background: #FFD700;
+      border: none;
+      border-radius: 4px;
+    }
+
+    #mensaje {
+      position: absolute;
+      top: calc(45% + 35px);
+      left: 50%;
+      transform: translateX(-50%);
+      background: #4CAF50;
+      color: white;
+      padding: 5px 8px;
+      border-radius: 6px;
+      font-size: 11px;
+      opacity: 0;
+      transition: opacity 0.5s;
+      z-index: 6;
+    }
+
+    /* Regalo */
+    #regalo {
+      position: absolute;
+      top: 51%;
+      left: 19%;
+      transform: translate(-50%, -50%);
+      width: 265px;
+      z-index: 6;
+      opacity: 0;
+      animation: aparecer 0.3s ease-out forwards;
+      animation-delay: 0.3s;
+      cursor: pointer;
+    }
+
+    .profundidad {
+      animation: fondo 2.5s forwards;
+    }
+
+    @keyframes fondo {
+      0%   { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+      50%  { opacity: 0.6; transform: translate(-50%, -50%) scale(0.5); }
+      100% { opacity: 0; transform: translate(-50%, -50%) scale(0); }
+    }
+
+    /* 📩 Sobre cerrado */
+    #sobre {
+      position: absolute;
+      top: 40%;
+      left: 75%;
+      transform: translate(-50%, -50%);
+      width: var(--tamaño-sobre); /* <-- tamaño modificable */
+      z-index: 7;
+      opacity: 0;
+      animation: aparecer 1s ease-out forwards;
+      animation-delay: 2s;
+      cursor: pointer;
+    }
+
+    /* 📩 Carta abierta */
+    #abierto {
+      position: absolute;
+      top: 20%;
+      left: 1%;
+      transform: translate(-50%, -50%) scale(0.9);
+      width: var(--tamaño-carta); /* <-- tamaño modificable */
+      z-index: 8;
+      opacity: 0;
+      pointer-events: none;
+      display: none;
+      transition: opacity 0.5s ease, transform 0.5s ease;
+    }
+
+    #abierto.mostrar {
+      display: block;
+      opacity: 1;
+      transform: translate(-50%, -50%) scale(1);
+      pointer-events: auto;
+    }
+  </style>
+</head>
+<body>
+  <!-- Letras -->
+  <img src="letras.png" alt="letras" id="letras">
+
+  <!-- Snoopy -->
+  <img src="snoopy.png" alt="snoopy" id="snoopy">
+
+  <!-- Roblox -->
+  <img src="roblox.png" alt="roblox" id="roblox">
+
+  <!-- Cuadro con código -->
+  <div id="codigo-container">
+    <span id="codigo-texto">SK9GQ-8NSVL-BBRBW</span>
+    <button id="copiar-btn">Copiar</button>
+  </div>
+  <div id="mensaje">¡Copiado!</div>
+
+  <!-- Regalo -->
+  <img src="regalo.png" alt="regalo" id="regalo">
+
+  <!-- 📩 Sobre cerrado -->
+  <img src="sobre.png" alt="sobre" id="sobre">
+
+  <!-- 📩 Carta abierta -->
+  <img src="abierto.png" alt="abierto" id="abierto">
+
+  <!-- SVG con abejas -->
+  <svg viewBox="0 0 600 800" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+    <path id="camino1" class="camino"
+          d="M100,700 C80,500 200,400 120,300 C50,200 200,150 100,50" />
+    <g class="abeja">
+      <text>🐝</text>
+      <animateMotion dur="6s" repeatCount="indefinite" rotate="0">
+        <mpath href="#camino1"/>
+      </animateMotion>
+    </g>
+
+    <path id="camino2" class="camino"
+          d="M300,800 C200,700 400,600 300,500 C200,400 400,300 300,200 C200,120 400,60 300,20" />
+    <g class="abeja">
+      <text>🐝</text>
+      <animateMotion dur="8s" repeatCount="indefinite" rotate="0">
+        <mpath href="#camino2"/>
+      </animateMotion>
+    </g>
+
+    <path id="camino3" class="camino"
+          d="M480,700 C500,600 420,500 500,400 C540,350 400,250 520,150 C560,120 460,80 480,50" />
+    <g class="abeja">
+      <text>🐝</text>
+      <animateMotion dur="10s" repeatCount="indefinite" rotate="0">
+        <mpath href="#camino3"/>
+      </animateMotion>
+    </g>
+  </svg>
+
+  <!-- Flores -->
+  <img src="flores.png" alt="flores">
+
+  <!-- Mariposas -->
+  <img src="mariposa.gif" alt="mariposa" class="mariposa" style="top:50px; left:50px;">
+  <img src="mariposa.gif" alt="mariposa" class="mariposa" style="top:200px; left:400px;">
+  <img src="mariposa.gif" alt="mariposa" class="mariposa" style="top:300px; left:150px;">
+  <img src="mariposa.gif" alt="mariposa" class="mariposa" style="top:500px; left:350px;">
+  <img src="mariposa.gif" alt="mariposa" class="mariposa" style="top:600px; left:100px;">
+
+  <script>
+    // Copiar código
+    const btn = document.getElementById("copiar-btn");
+    const codigo = document.getElementById("codigo-texto").innerText;
+    const mensaje = document.getElementById("mensaje");
+
+    btn.addEventListener("click", () => {
+      navigator.clipboard.writeText(codigo).then(() => {
+        mensaje.style.opacity = "1";
+        setTimeout(() => mensaje.style.opacity = "0", 2000);
+      });
+    });
+
+    // Regalo: efecto de profundidad
+    const regalo = document.getElementById("regalo");
+    regalo.addEventListener("click", () => {
+      regalo.classList.add("profundidad");
+      setTimeout(() => { regalo.style.display = "none"; }, 2500);
+    });
+
+    // 📩 Sobre y carta
+    const sobre = document.getElementById("sobre");
+    const abierto = document.getElementById("abierto");
+
+    // Abrir carta
+    sobre.addEventListener("click", (e) => {
+      e.stopPropagation();
+      sobre.style.display = "none";
+      abierto.classList.add("mostrar");
+    });
+
+    // Cerrar carta al hacer clic en cualquier parte
+    document.body.addEventListener("click", () => {
+      if (abierto.classList.contains("mostrar")) {
+        abierto.classList.remove("mostrar");
+        setTimeout(() => {
+          abierto.style.display = "none";
+          sobre.style.display = "block";
+        }, 500);
+      }
+    });
+
+    // Evitar que un clic dentro de la carta la cierre
+    abierto.addEventListener("click", (e) => {
+      e.stopPropagation();
+    });
+  </script>
+</body>
+</html>
